@@ -1,0 +1,10 @@
+CREATE DATABASE IF NOT EXISTS webkreatif CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE webkreatif;
+CREATE TABLE IF NOT EXISTS admins(id INT AUTO_INCREMENT PRIMARY KEY,username VARCHAR(50) UNIQUE,password VARCHAR(255) NOT NULL);
+CREATE TABLE IF NOT EXISTS services(id INT AUTO_INCREMENT PRIMARY KEY,name VARCHAR(60),tagline VARCHAR(200),price INT,features TEXT,active TINYINT DEFAULT 1);
+CREATE TABLE IF NOT EXISTS projects(id INT AUTO_INCREMENT PRIMARY KEY,title VARCHAR(120),category VARCHAR(100),description TEXT);
+CREATE TABLE IF NOT EXISTS messages(id INT AUTO_INCREMENT PRIMARY KEY,name VARCHAR(100),phone VARCHAR(30),email VARCHAR(120),package VARCHAR(50),message TEXT,created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);
+INSERT INTO admins(username,password) VALUES('admin','$2y$12$99UxCwxE7q5/2zxEqFqdge5XQpuJ/hazfpMdCnnRf0wxuMjNxs96y') ON DUPLICATE KEY UPDATE password=VALUES(password);
+INSERT INTO services(name,tagline,price,features) SELECT 'Basic','Untuk usaha kecil yang baru mulai online',750000,'Website katalog\nBeranda dan profil usaha\nKontak WhatsApp\nHingga 10 produk' WHERE NOT EXISTS(SELECT 1 FROM services WHERE name='Basic');
+INSERT INTO services(name,tagline,price,features) SELECT 'Standard','Katalog lebih lengkap untuk UMKM',1500000,'Semua fitur Basic\nHingga 30 produk\nKategori produk\nFormulir pemesanan\nDesain responsif' WHERE NOT EXISTS(SELECT 1 FROM services WHERE name='Standard');
+INSERT INTO services(name,tagline,price,features) SELECT 'Premium','Pengelolaan pesanan lebih terstruktur',2500000,'Semua fitur Standard\nPengelolaan produk sederhana\nKeranjang/pemesanan\nHalaman admin dasar\nPelatihan penggunaan' WHERE NOT EXISTS(SELECT 1 FROM services WHERE name='Premium');
